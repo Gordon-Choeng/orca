@@ -52,6 +52,9 @@ describe('runtimeBotChatTreeHost session records', () => {
     const host = runtimeBotChatTreeHost(runtimeWithEnsure(async () => undefined))
 
     const reader = await host.sessionRecords()
+    if (!reader) {
+      throw new Error('expected record store')
+    }
     expect(reader.listRecords()).toEqual([record])
   })
 
@@ -59,6 +62,10 @@ describe('runtimeBotChatTreeHost session records', () => {
     installRecordStore([])
     const host = runtimeBotChatTreeHost(runtimeWithEnsure(async () => undefined))
 
-    expect((await host.sessionRecords()).listRecords()).toEqual([])
+    const reader = await host.sessionRecords()
+    if (!reader) {
+      throw new Error('expected record store')
+    }
+    expect(reader.listRecords()).toEqual([])
   })
 })
